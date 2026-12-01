@@ -18,12 +18,53 @@ RUN apt-get update \
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY . /var/www/html
 COPY --from=assets /app/public/build /var/www/html/public/build
-COPY docker/apache-app.conf /etc/apache2/conf-available/app.conf
-COPY docker/entrypoint.sh /usr/local/bin/app-entrypoint
 
 WORKDIR /var/www/html
 
-RUN a2enconf app \
+RUN printf '%s\n' \
+        'ServerSignature Off' \
+        'ServerTokens Prod' \
+        '' \
+        '<Directory "/var/www/html">' \
+        '    AllowOverride All' \
+        '    Options +FollowSymLinks -Indexes' \
+        '    Require all granted' \
+        '</Directory>' \
+        '' \
+        '<DirectoryMatch "^/var/www/html/(vendor|storage|bootstrap|config|database|resources|routes|tests|docker)(/|$)">' \
+        '    Require all denied' \
+        '</DirectoryMatch>' \
+        '' \
+        '<Directory "/var/data">' \
+        '    Require all denied' \
+        '</Directory>' \
+        '' \
+        '<Directory "/var/data/uploads">' \
+        '    AllowOverride None' \
+        '    Options -Indexes -ExecCGI' \
+        '    Require all granted' \
+        '    RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phps .cgi .pl .asp .aspx .sh .bash' \
+        '    RemoveType .php .phtml .php3 .php4 .php5 .php7 .phps .cgi .pl .asp .aspx .sh .bash' \
+        '' \
+        '    <FilesMatch "(?i)\.(php|phtml|php3|php4|php5|php7|phps|cgi|pl|asp|aspx|sh|bash)$">' \
+        '        SetHandler None' \
+        '        Require all denied' \
+        '    </FilesMatch>' \
+        '</Directory>' \
+        '' \
+        '<Directory "/var/data/private_uploads">' \
+        '    Require all denied' \
+        '</Directory>' \
+        '' \
+        '<LocationMatch "^/uploads/(registration|death_certificates|receipts)(/|$)">' \
+        '    Require all denied' \
+        '</LocationMatch>' \
+        '' \
+        '<FilesMatch "^(artisan|composer\.(json|lock)|package\.json|phpunit\.xml|vite\.config\.js)$">' \
+        '    Require all denied' \
+        '</FilesMatch>' \
+        > /etc/apache2/conf-available/app.conf \
+    && a2enconf app \
     && mkdir -p \
         /var/www/html/storage/framework/cache/data \
         /var/www/html/storage/framework/sessions \
@@ -33,7 +74,6 @@ RUN a2enconf app \
         /var/data/uploads \
         /var/data/private_uploads \
     && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
-    && chmod +x /usr/local/bin/app-entrypoint \
     && chown -R www-data:www-data \
         /var/www/html/storage \
         /var/www/html/bootstrap/cache \
@@ -43,5 +83,11 @@ RUN a2enconf app \
 
 EXPOSE 80
 
-ENTRYPOINT ["/usr/local/bin/app-entrypoint"]
-CMD ["apache2-foreground"]
+CMD set -eu; \
+    mkdir -p /var/data/uploads /var/data/private_uploads; \
+    if [ -d /var/www/html/uploads ] && [ ! -L /var/www/html/uploads ]; then rmdir /var/www/html/uploads; fi; \
+    if [ -d /var/www/html/storage/private_uploads ] && [ ! -L /var/www/html/storage/private_uploads ]; then rmdir /var/www/html/storage/private_uploads; fi; \
+    ln -sfn /var/data/uploads /var/www/html/uploads; \
+    ln -sfn /var/data/private_uploads /var/www/html/storage/private_uploads; \
+    chown www-data:www-data /var/data /var/data/uploads /var/data/private_uploads; \
+    exec apache2-foreground
