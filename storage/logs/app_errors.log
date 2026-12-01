@@ -1,0 +1,50 @@
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  session_set_cookie_params(): Session cookie parameters cannot be changed after headers have already been sent in C:\xampp\htdocs\Final-Life\config.php on line 15
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. session_set_cookie_params($lifetime_or_options = ['lifetime' => 0, 'path' => '/', 'domain' => '', 'secure' => FALSE, 'httponly' => TRUE, 'samesite' => 'Strict']) C:\xampp\htdocs\Final-Life\config.php:15
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  ini_set(): Session ini settings cannot be changed after headers have already been sent in C:\xampp\htdocs\Final-Life\config.php on line 23
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. ini_set($option = 'session.use_only_cookies', $value = '1') C:\xampp\htdocs\Final-Life\config.php:23
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  ini_set(): Session ini settings cannot be changed after headers have already been sent in C:\xampp\htdocs\Final-Life\config.php on line 24
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. ini_set($option = 'session.use_strict_mode', $value = '1') C:\xampp\htdocs\Final-Life\config.php:24
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in C:\xampp\htdocs\Final-Life\config.php on line 25
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. session_start() C:\xampp\htdocs\Final-Life\config.php:25
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:9) in C:\xampp\htdocs\Final-Life\config.php on line 35
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. header($header = 'Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://unpkg.com https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com https://unpkg.com; font-src \'self\' https://fonts.gstatic.com data:; img-src \'self\' data: blob: https://server.arcgisonline.com https://*.tile.openstreetmap.org https://api.qrserver.com; connect-src \'self\'; frame-ancestors \'self\';') C:\xampp\htdocs\Final-Life\config.php:35
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:9) in C:\xampp\htdocs\Final-Life\config.php on line 36
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. header($header = 'X-Content-Type-Options: nosniff') C:\xampp\htdocs\Final-Life\config.php:36
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:9) in C:\xampp\htdocs\Final-Life\config.php on line 37
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. header($header = 'X-Frame-Options: SAMEORIGIN') C:\xampp\htdocs\Final-Life\config.php:37
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:9) in C:\xampp\htdocs\Final-Life\config.php on line 38
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. header($header = 'Referrer-Policy: strict-origin-when-cross-origin') C:\xampp\htdocs\Final-Life\config.php:38
+[19-Sep-2026 15:23:26 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:9) in C:\xampp\htdocs\Final-Life\config.php on line 39
+[19-Sep-2026 15:23:26 UTC] PHP Stack trace:
+[19-Sep-2026 15:23:26 UTC] PHP   1. {main}() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:0
+[19-Sep-2026 15:23:26 UTC] PHP   2. require_once() C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php:42
+[19-Sep-2026 15:23:26 UTC] PHP   3. header($header = 'Permissions-Policy: geolocation=(self), camera=(), microphone=()') C:\xampp\htdocs\Final-Life\config.php:39
+[19-Sep-2026 23:23:26 Asia/Manila] PHP Fatal error:  Uncaught TypeError: checkOtpRateLimit(): Argument #1 ($pdo) must be of type PDO, string given, called in C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php on line 50 and defined in C:\xampp\htdocs\Final-Life\security.php:380
+Stack trace:
+#0 C:\Users\alman\.gemini\antigravity-ide\brain\6730873a-7ae4-4836-a65c-4591eeb8e8d2\scratch\test_endpoints.php(50): checkOtpRateLimit('test@gmail.com', '127.0.0.1')
+#1 {main}
+  thrown in C:\xampp\htdocs\Final-Life\security.php on line 380
