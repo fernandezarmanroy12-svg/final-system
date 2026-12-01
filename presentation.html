@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemorialLife - Recommended Security Controls (Pure Text & Explanation)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #090e1a;
+            --bg-surface: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.85);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-glow: rgba(56, 189, 248, 0.35);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --text-dim: #64748b;
+            --accent: #38bdf8;
+            --accent-bg: rgba(56, 189, 248, 0.12);
+            --red: #f43f5e;
+            --red-bg: rgba(244, 63, 94, 0.15);
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 10%, #1e293b 0%, var(--bg-base) 85%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 1220px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            margin-bottom: 12px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .deck-box {
+            width: 100%;
+            max-width: 1220px;
+            height: 680px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-line {
+            height: 4px;
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981);
+            width: 10%;
+            transition: width 0.3s ease;
+        }
+
+        .slide {
+            flex: 1;
+            padding: 36px 48px;
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+            animation: fadeIn 0.25s ease-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide Head */
+        .slide-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 14px;
+        }
+
+        .slide-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .slide-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .slide-title span {
+            color: var(--accent);
+        }
+
+        .risk-pill {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .risk-crit { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+        .risk-high { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+        .risk-good { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+
+        /* Slide Grid */
+        .slide-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 22px;
+            flex: 1;
+        }
+
+        .slide-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            flex: 1;
+        }
+
+        .box-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .box-card.highlight {
+            border-color: var(--border-glow);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+        }
+
+        .card-label {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .context-box {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--text-sub);
+        }
+
+        .item-list li {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .item-list li strong {
+            color: var(--text-main);
+        }
+
+        .item-list li.problem::before {
+            content: "✕";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .item-list li.fix::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .explanation-card {
+            margin-top: auto;
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 3px solid var(--green);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.84rem;
+            color: #d1fae5;
+            line-height: 1.55;
+        }
+
+        .explanation-card strong {
+            color: var(--green);
+        }
+
+        /* Hero Slide */
+        .hero-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .hero-slide h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 860px;
+        }
+
+        .hero-slide h1 span {
+            color: var(--accent);
+        }
+
+        .hero-slide p {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            max-width: 740px;
+            line-height: 1.6;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .metric-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 14px 26px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .metric-pill b {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Footer */
+        .deck-foot {
+            height: 56px;
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 28px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-nav:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-nav.primary {
+            background: #0284c7;
+            border-color: #38bdf8;
+            color: white;
+        }
+
+        .notes-strip {
+            display: none;
+            width: 100%;
+            max-width: 1220px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        .notes-strip.active {
+            display: block;
+        }
+
+        kbd {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+        }
+        .tier-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-nav">
+        <div><b>🛡️ MemorialLife</b> <span style="color:var(--text-sub);">| Security Architecture Review</span></div>
+        <div><span>11 Architecture &amp; Security Controls Slides</span></div>
+    </div>
+
+    <div class="deck-box" id="deckContainer">
+        <div class="progress-line" id="progressBar"></div>
+
+        <!-- Slide 1 -->
+        <div class="slide hero-slide active" id="slide-1">
+            <div class="slide-tag">EXECUTIVE SUMMARY</div>
+            <h1>Recommended <span>Security Controls</span></h1>
+            <p>A multi-layered Defense-in-Depth strategy designed for MemorialLife to protect citizen identity data, secure insurance policies, and stop financial fraud.</p>
+            <div class="hero-metrics">
+                <div class="metric-pill"><b>RA 10173</b>Data Privacy Act Compliance</div>
+                <div class="metric-pill"><b>11 Slides</b>Architecture &amp; Controls</div>
+                <div class="metric-pill"><b>Zero Trust</b>Multi-Layered Protection</div>
+            </div>
+        </div>
+
+        
+        <!-- Slide 2: Secure System Architecture -->
+        <div class="slide" id="slide-2">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 02 • SECURE SYSTEM ARCHITECTURE</div>
+                    <h2 class="slide-title">Defense-in-Depth & <span>Multi-Tier Topology</span></h2>
+                </div>
+                <div class="risk-pill risk-good">Architecture: Core</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Architecture &amp; Trust Boundaries</div>
+                    <div class="context-box">
+                        <strong>Zero-Trust Multi-Tiered Topology:</strong> Every architectural boundary—client browser, network perimeter, identity layer, API logic, persistent database, and document storage—enforces independent defensive barriers.
+                    </div>
+                    <ul class="item-list">
+                        <li class="fix">
+                            <span class="tier-badge">Tier 1</span><strong>Client &amp; Perimeter Layer:</strong>
+                            Strict HTTPS/TLS 1.3 encryption, Content Security Policy (CSP), anti-clickjacking frame restrictions, and hardened session cookie flags (<code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Secure</code>).
+                        </li>
+                        <li class="fix">
+                            <span class="tier-badge">Tier 2</span><strong>Identity &amp; Access Management (IAM):</strong>
+                            Stateful DB-backed rate limiting (5 failed attempts = 15-min lockout), mandatory RFC 6238 TOTP 2FA for administrators, dual-tier inactivity timeout (15m admin / 30m member), and global session version revocation.
+                        </li>
+                        <li class="fix">
+                            <span class="tier-badge">Tier 3</span><strong>Application &amp; API Gateway:</strong>
+                            Single-use cryptographic CSRF tokens, strict origin/method validation, rate-limited OTP SMS/Email (3 daily max, 60s cooldown), and production error masking suppressing raw database traces.
+                        </li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Data Isolation, Cryptography &amp; Forensics</div>
+                    <ul class="item-list">
+                        <li class="fix">
+                            <span class="tier-badge">Tier 4</span><strong>Cryptographic Storage &amp; PII Protection:</strong>
+                            Field-Level Authenticated Encryption (AES-256-CBC with HMAC-SHA256 Encrypt-then-MAC) for citizen identity data (government ID numbers, contact numbers, birth dates).
+                        </li>
+                        <li class="fix">
+                            <strong>Isolated Master Encryption Key:</strong> Master key stored in <code>storage/keys/encryption.key</code> (chmod 0600) strictly outside the public web root.
+                        </li>
+                        <li class="fix">
+                            <strong>Authenticated Private Document Gateway:</strong> Citizen government IDs stored in protected directories outside web root; streaming requires active session and owner/admin authorization.
+                        </li>
+                        <li class="fix">
+                            <strong>Deep Binary File Inspection:</strong> Magic-byte header verification, MIME enforcement, and detection of embedded executable PHP/web shells in uploads.
+                        </li>
+                        <li class="fix">
+                            <span class="tier-badge">Tier 5</span><strong>Forensic Immutability &amp; Server Isolation:</strong>
+                            Database triggers block <code>UPDATE</code> and unrecorded <code>DELETE</code> on <code>audit_logs</code>; approved deletions retain an immutable reason record.
+                        </li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Security does not rely on a single defensive line. If an adversary bypasses outer filters, encrypted database columns, private storage gateways, and immutable audit logs guarantee citizen privacy, prevent financial fraud, and ensure total compliance under RA 10173.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" id="slide-3">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 03 • AUTHENTICATION</div>
+                    <h2 class="slide-title">Login Defense & <span>Anti-Brute Force</span></h2>
+                </div>
+                <div class="risk-pill risk-high">Risk: High</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> Governs how members and system administrators log into the web portal.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>The Flaw:</strong> Failed login attempts are saved inside temporary browser sessions. Attacker bots can simply clear browser cookies between tries, resetting the counter to zero and guessing passwords without ever getting locked out.</li>
+                        <li class="problem"><strong>Admin Risk:</strong> System administrators rely on single-factor passwords only, without secondary verification.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Permanent Server-Side Lockout:</strong> Move failed login tracking to a permanent database record tied to the user's IP address and username (5 failed attempts trigger a 15-minute lockout).</li>
+                        <li class="fix"><strong>Admin Multi-Factor Authentication:</strong> Require a dynamic 6-digit code from an Authenticator mobile app for all administrator logins.</li>
+                        <li class="fix"><strong>Global Session Invalidation:</strong> Automatically revoke and log out all active sessions whenever a user resets their password.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Storing login attempts on the server prevents attackers from bypassing lockouts by clearing browser cookies. Requiring an Authenticator app guarantees that even if an attacker steals an admin's password, they cannot access the control panel without the physical mobile device.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide" id="slide-4">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 04 • SESSION MANAGEMENT</div>
+                    <h2 class="slide-title">Session Hardening & <span>Auto-Logout</span></h2>
+                </div>
+                <div class="risk-pill risk-high">Risk: High</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> Keeps users securely logged in across the portal while distinguishing administrators from members.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Default Cookie Flags:</strong> Session cookies lack browser security flags, leaving them vulnerable to theft if an attacker injects a script into the browser.</li>
+                        <li class="problem"><strong>Session Fixation:</strong> The session identifier is never regenerated upon login, allowing attackers to pre-plant a known session token.</li>
+                        <li class="problem"><strong>No Inactivity Expiry:</strong> Sessions remain active indefinitely, meaning an unattended computer or stolen laptop leaves the account permanently exposed.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Hardened Cookie Directives:</strong> Configure session cookies with strict flags that forbid browser scripts from reading the cookie and ensure transmission only across encrypted HTTPS connections.</li>
+                        <li class="fix"><strong>Regenerate on Login:</strong> Issue a completely fresh session identifier immediately upon every successful login to eliminate session fixation.</li>
+                        <li class="fix"><strong>Inactivity Auto-Logout:</strong> Automatically terminate idle sessions after 15 minutes for administrators and 30 minutes for regular members.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Restricting cookie access prevents malicious scripts from reading or stealing session tokens. Automatically ending idle sessions ensures that staff who walk away from shared computers do not leave administrative privileges open to unauthorized users.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide" id="slide-5">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 05 • API DEFENSE</div>
+                    <h2 class="slide-title">Anti-CSRF & <span>API Error Masking</span></h2>
+                </div>
+                <div class="risk-pill risk-high">Risk: High</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> Governs all background data communication between the browser and server, such as recording payments or changing member approval status.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Cross-Site Request Forgery:</strong> The server accepts actions based solely on browser cookies. If a logged-in user visits a malicious website in another tab, that site can silently trigger actions (like unauthorized payments or status changes) without the user knowing.</li>
+                        <li class="problem"><strong>Database Error Leakage:</strong> Database connection errors display raw technical details, revealing database table structures to potential attackers.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Secret Verification Tokens:</strong> Implement single-use verification tokens for every session that must accompany every data-altering action.</li>
+                        <li class="fix"><strong>Content Security Policy:</strong> Enforce strict browser rules telling the browser which external scripts and connections are permitted to run.</li>
+                        <li class="fix"><strong>Mask Production Errors:</strong> Replace raw database technical errors with friendly, generic notices for users while recording full error traces in private server logs.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Because an outside website cannot read the secret verification token stored inside the application, forged cross-site requests are immediately blocked. Hiding database errors prevents hackers from gathering clues about server structure.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide" id="slide-6">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 06 • DATA PRIVACY</div>
+                    <h2 class="slide-title">PII Protection & <span>Field Encryption (RA 10173)</span></h2>
+                </div>
+                <div class="risk-pill risk-crit">Risk: Critical</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> The storage and handling of citizen personal records, including government IDs, birthplaces, religion, cellphone numbers, and designated beneficiaries.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Plaintext Storage:</strong> Sensitive citizen identity data and government ID numbers are stored as plain readable text in the database.</li>
+                        <li class="problem"><strong>Mass Identity Exposure:</strong> If a database backup is stolen, misplaced, or improperly shared, all citizen and family records are exposed in clear text.</li>
+                        <li class="problem"><strong>Regulatory Penalty:</strong> Violates the Philippine Data Privacy Act (RA 10173), exposing the organization to severe penalties.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Field-Level Encryption at Rest:</strong> Encrypt sensitive identity columns (government ID numbers, contact numbers, and birth dates) using strong master keys kept outside the public website folder.</li>
+                        <li class="fix"><strong>Dynamic Screen Masking:</strong> Partially hide private numbers on administrative screens (for example, showing 0917-***-5678) unless an employee explicitly requires full access.</li>
+                        <li class="fix"><strong>Automated Data Purging:</strong> Automatically delete incomplete, unverified, or abandoned member registrations after 30 days.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Encrypting data at rest guarantees that even if an unauthorized person steals the entire database file or backup media, the sensitive information appears as scrambled ciphertext without the external master key.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide" id="slide-7">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 07 • FILE STORAGE</div>
+                    <h2 class="slide-title">Securing Uploaded <span>Government IDs</span></h2>
+                </div>
+                <div class="risk-pill risk-crit">Risk: Critical</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> Uploading and reviewing citizen verification files, such as valid government IDs and photos of residence proofs during member registration.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Public Web Directory:</strong> Uploaded images are stored directly in a public web folder. Anyone who guesses or discovers the file naming format can download citizen ID cards through a web browser without logging in.</li>
+                        <li class="problem"><strong>Web Shell Takeover:</strong> Without strict server controls, an attacker could attempt to upload executable script files disguised as images to take over the server.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Private Storage Folder:</strong> Move all uploaded government IDs and verification documents into a private storage folder located completely outside the public web root.</li>
+                        <li class="fix"><strong>Authenticated Viewer Gateway:</strong> Require all document views to pass through an authenticated gateway that verifies whether the requester is an administrator or the document owner.</li>
+                        <li class="fix"><strong>Disable Script Execution:</strong> Remove all script execution permissions inside file storage folders so uploaded files can never be run as programs.</li>
+                        <li class="fix"><strong>Binary Header Inspection:</strong> Inspect the internal binary structure of every uploaded file to confirm it is genuinely an image before accepting it.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Storing documents outside the public web root means web browsers cannot load them directly by URL. Every document view is forced through a permission check, while disabling script execution guarantees malicious uploaded files cannot run.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide" id="slide-8">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 08 • PAYMENT FRAUD</div>
+                    <h2 class="slide-title">GCash Integrity & <span>Payment Anti-Fraud</span></h2>
+                </div>
+                <div class="risk-pill risk-high">Risk: High</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> Recording and verifying monthly membership dues and online payments made via GCash.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Manual Reference Entry:</strong> Members manually type in GCash reference numbers without uniqueness verification in the database.</li>
+                        <li class="problem"><strong>Receipt Replay Fraud:</strong> A dishonest member could submit the same GCash reference number multiple times across different months or share a single receipt with others.</li>
+                        <li class="problem"><strong>Single-Point Overrides:</strong> A single employee can manually approve payments or waive fees without supervisor review.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Enforce Unique References:</strong> Configure a strict database rule guaranteeing every GCash reference number can only be entered once in the entire system, automatically rejecting duplicates.</li>
+                        <li class="fix"><strong>Maker-Checker Dual Approval:</strong> Establish a two-person sign-off process (one reviewer and one supervisor) for fee waivers, penalty cancellations, or manual status adjustments.</li>
+                        <li class="fix"><strong>Official Gateway Webhooks:</strong> Transition toward automated payment gateway integrations that verify receipts directly using digitally signed notices from the payment provider.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Enforcing unique transaction numbers creates an automatic defense against receipt recycling and duplicate claims. Dual authorization ensures that no single employee can fraudulently approve payments without supervisor approval.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide" id="slide-9">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 09 • AUDIT LOGGING</div>
+                    <h2 class="slide-title">Tamper-Proof <span>Audit Logs & Diffs</span></h2>
+                </div>
+                <div class="risk-pill risk-good">Readiness: Core</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> The system log that records actions performed by members and administrators across the portal.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Missing Before-and-After Values:</strong> Current logs only record brief text descriptions rather than capturing the exact previous value and new value of modified records.</li>
+                        <li class="problem"><strong>Single-Admin Deletion Risk:</strong> One administrator can delete a selected log; the permanent deletion record supports review but does not prevent misuse by that administrator.</li>
+                        <li class="problem"><strong>Unmonitored Document Views:</strong> Staff members viewing sensitive citizen ID cards are currently unrecorded.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>Controlled Log Deletion:</strong> Reject log edits and direct deletes; require an administrator to provide a reason, then retain an immutable deletion record.</li>
+                        <li class="fix"><strong>Structured Change Snapshots:</strong> Record structured snapshots capturing both the old value and the new value whenever critical records (like member approval status) are updated.</li>
+                        <li class="fix"><strong>Audit High-Sensitivity Actions:</strong> Record an audit entry every time a staff member views or downloads a citizen's government ID card.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> In forensic security, accountability relies on non-repudiation—the inability of an actor to deny their actions. Blocking unrecorded changes and preserving the reason and identity for approved deletions maintains accountability.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide" id="slide-10">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 10 • INFRASTRUCTURE</div>
+                    <h2 class="slide-title">Server Security & <span>Secrets Management</span></h2>
+                </div>
+                <div class="risk-pill risk-crit">Risk: Critical</div>
+            </div>
+            <div class="slide-grid">
+                <div class="box-card">
+                    <div class="card-label">System Context & The Problem</div>
+                    <div class="context-box">
+                        <strong>System Scope:</strong> The underlying server environment, web hosting software, database connection settings, and network communications.
+                    </div>
+                    <ul class="item-list">
+                        <li class="problem"><strong>Hardcoded Credentials:</strong> Database passwords and sensitive configuration parameters are written directly inside application code files.</li>
+                        <li class="problem"><strong>Default Root Account:</strong> Uses default administrative database accounts with full system privileges.</li>
+                        <li class="problem"><strong>Unencrypted Network Transit:</strong> Running over unencrypted HTTP allows passwords and verification codes to be intercepted across public Wi-Fi networks.</li>
+                    </ul>
+                </div>
+                <div class="box-card highlight">
+                    <div class="card-label">Recommended Controls & Explanation</div>
+                    <ul class="item-list">
+                        <li class="fix"><strong>External Environment Configuration:</strong> Move all database credentials and secret keys into a protected environment file stored outside the public website folder.</li>
+                        <li class="fix"><strong>Enforce HTTPS Encryption:</strong> Force modern HTTPS encryption across all web traffic so communications between user browsers and the server cannot be intercepted.</li>
+                        <li class="fix"><strong>Dedicated Restricted Database Account:</strong> Replace the root database user with a dedicated application account that only has access to the specific tables it needs to run.</li>
+                        <li class="fix"><strong>Disable Directory Browsing:</strong> Turn off web server directory listing so visitors cannot browse the file contents of server folders.</li>
+                    </ul>
+                    <div class="explanation-card">
+                        <strong>Why this works:</strong> Removing passwords from application code ensures that sharing or backing up source files never exposes database access. Restricting database permissions ensures that even if an attacker finds an application flaw, they cannot access other databases or modify server operating files.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide" id="slide-11">
+            <div class="slide-head">
+                <div>
+                    <div class="slide-tag">SLIDE 11 • ROADMAP</div>
+                    <h2 class="slide-title">Action Roadmap & <span>Incident Response</span></h2>
+                </div>
+                <div class="risk-pill risk-good">Execution Plan</div>
+            </div>
+            <div class="slide-grid-3">
+                <div class="box-card">
+                    <div class="card-label" style="color:var(--red);">Phase 1: Immediate</div>
+                    <p style="font-size:0.75rem; color:var(--text-sub);">Weeks 1 to 2 (Launch Blockers)</p>
+                    <ul class="item-list">
+                        <li class="fix">Apply browser cookie security flags.</li>
+                        <li class="fix">Move login rate limiting to the database.</li>
+                        <li class="fix">Disable script execution in upload folders.</li>
+                        <li class="fix">Move database passwords into an external file.</li>
+                    </ul>
+                    <p style="font-size:0.78rem; color:var(--text-dim); margin-top:auto;"><strong>Objective:</strong> Close high-impact, easy-to-exploit entry points before going live.</p>
+                </div>
+                <div class="box-card">
+                    <div class="card-label" style="color:var(--amber);">Phase 2: Core Defense</div>
+                    <p style="font-size:0.75rem; color:var(--text-sub);">Month 1 (Architecture)</p>
+                    <ul class="item-list">
+                        <li class="fix">Move government IDs to private storage.</li>
+                        <li class="fix">Add verification tokens to all API actions.</li>
+                        <li class="fix">Enforce unique GCash reference numbers.</li>
+                        <li class="fix">Block log edits and unrecorded deletes; retain an immutable reason record for approved admin deletions.</li>
+                    </ul>
+                    <p style="font-size:0.78rem; color:var(--text-dim); margin-top:auto;"><strong>Objective:</strong> Protect citizen verification documents and stop financial fraud.</p>
+                </div>
+                <div class="box-card">
+                    <div class="card-label" style="color:var(--green);">Phase 3: Governance</div>
+                    <p style="font-size:0.75rem; color:var(--text-sub);">Quarter 1 (Compliance)</p>
+                    <ul class="item-list">
+                        <li class="fix">Implement field-level encryption on citizen PII.</li>
+                        <li class="fix">Enforce mobile Authenticator app 2FA for admins.</li>
+                        <li class="fix">Establish a 72-hour data breach response plan.</li>
+                        <li class="fix">Set up automated encrypted off-site backups.</li>
+                    </ul>
+                    <p style="font-size:0.78rem; color:var(--text-dim); margin-top:auto;"><strong>Objective:</strong> Attain full legal compliance under the Data Privacy Act.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deck Foot -->
+        <div class="deck-foot">
+            <div>
+                Slide <b id="slideNum" style="color:var(--text-main);">01</b> / 11 &nbsp;
+                <span style="color:var(--text-sub); font-size:0.75rem;">(Use <kbd>◀</kbd> <kbd>▶</kbd> or <kbd>Space</kbd> | <kbd>N</kbd> Notes | <kbd>F</kbd> Fullscreen)</span>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn-nav" id="notesToggle">📝 Notes</button>
+                <button class="btn-nav" id="prevBtn">❮ Prev</button>
+                <button class="btn-nav primary" id="nextBtn">Next ❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Notes -->
+    <div class="notes-strip" id="notesBox">
+        <b id="notesTitle">Slide 1:</b> <span id="notesBody">Context: MemorialLife manages citizen life insurance plans, financial collections, and sensitive identity documents. We establish a multi-layered defense to protect citizen trust and comply with RA 10173.</span>
+    </div>
+
+    <script>
+        const total = 11;
+        let current = 1;
+
+        const notes = [
+            "Context: MemorialLife manages citizen life insurance plans, financial collections, and sensitive identity documents. We establish a multi-layered defense to protect citizen trust and comply with RA 10173.",
+            "Architecture: 5-Tier Defense-in-Depth framework separating Perimeter, IAM, API Gateway, Cryptographic Storage, and Forensic Immutability.",
+            "Authentication: Moving login rate limiting out of browser cookies into the database to stop brute-force bots, plus adding Admin Authenticator app 2FA.",
+            "Session Security: Adding browser security flags, refreshing session identifiers on login, and auto-logging out idle sessions.",
+            "API Defense: Stopping cross-site forged transactions with verification tokens and hiding technical database errors from users.",
+            "Data Privacy: Encrypting citizen ID numbers and phone numbers under RA 10173 so stolen database files cannot be read.",
+            "Document Storage: Storing member IDs in a private folder outside the public web root to stop direct URL access.",
+            "Payment Fraud: Enforcing database uniqueness on GCash reference numbers to prevent duplicate payment submissions.",
+            "Audit Logging: Blocking edits and unrecorded deletes, while keeping immutable deletion reasons for approved removals.",
+            "Infrastructure: Moving database passwords into an external configuration file and replacing root accounts with least-privilege users.",
+            "Roadmap: Pragmatic 3-phase rollout resolving immediate launch blockers first, followed by compliance governance."
+        ];
+
+        function gotoSlide(n) {
+            if (n < 1) n = 1;
+            if (n > total) n = total;
+            current = n;
+
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const el = document.getElementById('slide-' + current);
+            if (el) el.classList.add('active');
+
+            document.getElementById('slideNum').textContent = String(current).padStart(2, '0');
+            document.getElementById('progressBar').style.width = (current / total * 100) + '%';
+
+            document.getElementById('notesTitle').textContent = `Slide ${current}:`;
+            document.getElementById('notesBody').textContent = notes[current - 1] || "";
+        }
+
+        document.getElementById('prevBtn').onclick = () => gotoSlide(current - 1);
+        document.getElementById('nextBtn').onclick = () => gotoSlide(current + 1);
+        document.getElementById('notesToggle').onclick = () => document.getElementById('notesBox').classList.toggle('active');
+
+        window.onkeydown = (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault(); gotoSlide(current + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault(); gotoSlide(current - 1);
+            } else if (e.key.toLowerCase() === 'n') {
+                document.getElementById('notesBox').classList.toggle('active');
+            } else if (e.key.toLowerCase() === 'f') {
+                const box = document.getElementById('deckContainer');
+                if (!document.fullscreenElement) box.requestFullscreen();
+                else document.exitFullscreen();
+            }
+        };
+
+        gotoSlide(1);
+    </script>
+</body>
+
+</html>

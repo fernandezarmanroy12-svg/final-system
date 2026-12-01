@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380" viewBox="0 0 1800 1380" role="img" aria-labelledby="title description">
+  <title id="title">MemorialLife Use Case Diagram</title>
+  <desc id="description">Use cases for MemorialLife administrators and members, including membership registration and review, member records, payments, service requests, reports, and security logs.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18352e; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #53665f; }
+      .boundary { fill: #fbfcfa; stroke: #9eafa6; stroke-width: 2; }
+      .column-admin { fill: #f0f6f2; }
+      .column-member { fill: #f4f7fb; }
+      .column-title { font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+      .usecase { fill: #fff; stroke: #527b68; stroke-width: 2; }
+      .member-case { stroke: #6684a5; }
+      .case-text { font-size: 17px; font-weight: 600; text-anchor: middle; }
+      .association { fill: none; stroke: #73847d; stroke-width: 1.8; }
+      .actor { fill: none; stroke: #334b42; stroke-width: 3; stroke-linecap: round; }
+      .actor-head { fill: #fff; stroke: #334b42; stroke-width: 3; }
+      .actor-label { font-size: 17px; font-weight: 700; text-anchor: middle; }
+      .footer { fill: #fff9e9; stroke: #dfc77c; stroke-width: 1.5; }
+      .footer-text { font-size: 15px; fill: #59491e; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1380" fill="#fff"/>
+  <text class="title" x="80" y="58">MemorialLife Use Case Diagram</text>
+  <text class="subtitle" x="80" y="91">Manager functions use the Administrator role; members use regular user accounts.</text>
+
+  <rect class="boundary" x="250" y="125" width="1300" height="1135" rx="20"/>
+  <path class="column-admin" d="M270 220 H890 V1238 H270 Q265 1238 265 1230 V228 Q265 220 270 220Z"/>
+  <path class="column-member" d="M910 220 H1530 Q1535 220 1535 228 V1230 Q1535 1238 1530 1238 H910Z"/>
+  <text class="column-title" x="620" y="190" text-anchor="middle" fill="#315b45">ADMINISTRATOR / MANAGER</text>
+  <text class="column-title" x="1220" y="190" text-anchor="middle" fill="#405f83">MEMBER / USER</text>
+
+  <g class="association">
+    <path d="M145 680 L390 275"/>
+    <path d="M145 680 L390 405"/>
+    <path d="M145 680 L390 535"/>
+    <path d="M145 680 L390 665"/>
+    <path d="M145 680 L390 795"/>
+    <path d="M145 680 L390 925"/>
+    <path d="M145 680 L390 1055"/>
+    <path d="M145 680 L390 1185"/>
+
+    <path d="M1655 680 L1410 275"/>
+    <path d="M1655 680 L1410 405"/>
+    <path d="M1655 680 L1410 535"/>
+    <path d="M1655 680 L1410 665"/>
+    <path d="M1655 680 L1410 795"/>
+    <path d="M1655 680 L1410 925"/>
+    <path d="M1655 680 L1410 1055"/>
+    <path d="M1655 680 L1410 1185"/>
+  </g>
+
+  <g>
+    <ellipse class="usecase" cx="620" cy="275" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="270">
+      <tspan x="620">Sign in with two-factor</tspan>
+      <tspan x="620" dy="22">authentication</tspan>
+    </text>
+
+    <ellipse class="usecase" cx="620" cy="405" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="400">
+      <tspan x="620">Review and approve or decline</tspan>
+      <tspan x="620" dy="22">membership applications</tspan>
+    </text>
+
+    <ellipse class="usecase" cx="620" cy="535" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="530">
+      <tspan x="620">View and manage member</tspan>
+      <tspan x="620" dy="22">profiles and beneficiaries</tspan>
+    </text>
+
+    <ellipse class="usecase" cx="620" cy="665" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="660">
+      <tspan x="620">Record and verify in-person</tspan>
+      <tspan x="620" dy="22">cash payments</tspan>
+    </text>
+
+    <ellipse class="usecase" cx="620" cy="795" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="790">
+      <tspan x="620">Review and update</tspan>
+      <tspan x="620" dy="22">service request status</tspan>
+    </text>
+
+    <ellipse class="usecase" cx="620" cy="925" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="920">
+      <tspan x="620">View member and</tspan>
+      <tspan x="620" dy="22">eligibility reports</tspan>
+    </text>
+
+    <ellipse class="usecase" cx="620" cy="1055" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="1061">Review security audit log</text>
+
+    <ellipse class="usecase" cx="620" cy="1185" rx="230" ry="43"/>
+    <text class="case-text" x="620" y="1191">Sign out</text>
+  </g>
+
+  <g>
+    <ellipse class="usecase member-case" cx="1180" cy="275" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="270">
+      <tspan x="1180">Register with email OTP,</tspan>
+      <tspan x="1180" dy="22">identity documents, and beneficiaries</tspan>
+    </text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="405" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="411">Sign in</text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="535" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="530">
+      <tspan x="1180">View dashboard, membership</tspan>
+      <tspan x="1180" dy="22">status, and service eligibility</tspan>
+    </text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="665" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="660">
+      <tspan x="1180">View or update profile</tspan>
+      <tspan x="1180" dy="22">and beneficiaries</tspan>
+    </text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="795" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="790">
+      <tspan x="1180">View payment history</tspan>
+      <tspan x="1180" dy="22">and account status</tspan>
+    </text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="925" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="920">
+      <tspan x="1180">Submit an eligible memorial</tspan>
+      <tspan x="1180" dy="22">service request with proof</tspan>
+    </text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="1055" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="1061">Track service request status</text>
+
+    <ellipse class="usecase member-case" cx="1180" cy="1185" rx="230" ry="43"/>
+    <text class="case-text" x="1180" y="1191">Sign out</text>
+  </g>
+
+  <g>
+    <circle class="actor-head" cx="145" cy="620" r="17"/>
+    <path class="actor" d="M145 637 V744 M145 663 L112 697 M145 663 L178 697 M145 744 L113 797 M145 744 L177 797"/>
+    <text class="actor-label" x="145" y="829">Administrator</text>
+
+    <circle class="actor-head" cx="1655" cy="620" r="17"/>
+    <path class="actor" d="M1655 637 V744 M1655 663 L1622 697 M1655 663 L1688 697 M1655 744 L1623 797 M1655 744 L1687 797"/>
+    <text class="actor-label" x="1655" y="829">Member</text>
+  </g>
+
+  <rect class="footer" x="285" y="1280" width="1230" height="65" rx="14"/>
+  <text class="footer-text" x="900" y="1307">
+    <tspan x="900">Payment note: members view their ledger and pay in person; staff record confirmed cash payments.</tspan>
+    <tspan x="900" dy="21">Online payments are currently paused.</tspan>
+  </text>
+</svg>

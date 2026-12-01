@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "^(config\.php|create_tables\.sql|.*\.sql|test_.*\.php|fix_login\.php|setup_database\.php|migrate_.*\.php)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

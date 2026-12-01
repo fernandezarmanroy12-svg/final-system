@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1540" viewBox="0 0 1600 1540" role="img" aria-labelledby="title description">
+  <title id="title">MemorialLife User and Admin Activity Diagram</title>
+  <desc id="description">A swimlane activity diagram showing member registration and approval, in-person payment recording, eligible service requests, and logout.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #555; }
+      .lane-title { font-size: 20px; font-weight: 700; }
+      .action { fill: #fff; stroke: #222; stroke-width: 2; }
+      .action-text { font-size: 17px; text-anchor: middle; }
+      .connector { fill: none; stroke: #222; stroke-width: 2; marker-end: url(#arrow); }
+      .decision { fill: #fff; stroke: #222; stroke-width: 2; }
+      .branch { font-size: 15px; font-weight: 700; }
+      .note { font-size: 14px; fill: #555; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1540" fill="#fff"/>
+  <text class="title" x="70" y="52">MemorialLife Activity Diagram</text>
+  <text class="subtitle" x="70" y="82">Member and Admin workflow • Admin is the system role for manager/admin tasks</text>
+
+  <rect x="60" y="115" width="720" height="1370" rx="8" fill="#fff" stroke="#777" stroke-width="2"/>
+  <rect x="820" y="115" width="720" height="1370" rx="8" fill="#fff" stroke="#777" stroke-width="2"/>
+  <path d="M60 170 H780 M820 170 H1540" stroke="#777" stroke-width="2"/>
+  <text class="lane-title" x="420" y="150" text-anchor="middle">USER / MEMBER</text>
+  <text class="lane-title" x="1180" y="150" text-anchor="middle">ADMIN</text>
+
+  <!-- Initial nodes -->
+  <circle cx="420" cy="205" r="13" fill="#222"/>
+  <circle cx="1180" cy="205" r="13" fill="#222"/>
+
+  <!-- Registration and review -->
+  <path class="connector" d="M420 218 V244"/>
+  <path class="connector" d="M1180 218 V244"/>
+  <rect class="action" x="250" y="245" width="340" height="76" rx="24"/>
+  <text class="action-text" x="420" y="273">
+    <tspan x="420">Register with details, Gmail OTP,</tspan>
+    <tspan x="420" dy="23">ID, and beneficiary information</tspan>
+  </text>
+  <rect class="action" x="1010" y="245" width="340" height="76" rx="24"/>
+  <text class="action-text" x="1180" y="275">
+    <tspan x="1180">Sign in with admin</tspan>
+    <tspan x="1180" dy="23">two-factor authentication</tspan>
+  </text>
+
+  <path class="connector" d="M420 321 V366"/>
+  <path class="connector" d="M1180 321 V350"/>
+  <rect class="action" x="250" y="367" width="340" height="66" rx="24"/>
+  <text class="action-text" x="420" y="407">Submit membership application</text>
+  <path class="connector" d="M590 400 H1010"/>
+  <rect class="action" x="1010" y="367" width="340" height="66" rx="24"/>
+  <text class="action-text" x="1180" y="407">Review pending application</text>
+
+  <path class="connector" d="M1180 433 V460"/>
+  <path class="decision" d="M1180 460 L1250 510 L1180 560 L1110 510 Z"/>
+  <text class="action-text" x="1180" y="506">
+    <tspan x="1180">Approve</tspan>
+    <tspan x="1180" dy="21">member?</tspan>
+  </text>
+  <text class="branch" x="1008" y="493">Yes</text>
+  <path class="connector" d="M1110 510 H760 V631 H590"/>
+  <text class="branch" x="1300" y="493">No</text>
+  <path class="connector" d="M1250 510 H1425 V611 H1350"/>
+  <rect class="action" x="1010" y="578" width="340" height="66" rx="24"/>
+  <text class="action-text" x="1180" y="618">Decline application</text>
+  <text class="note" x="1180" y="666" text-anchor="middle">Member remains unable to sign in</text>
+
+  <rect class="action" x="250" y="598" width="340" height="66" rx="24"/>
+  <text class="action-text" x="420" y="638">Sign in and open member dashboard</text>
+
+  <!-- Payments -->
+  <path class="connector" d="M420 664 V708"/>
+  <rect class="action" x="250" y="709" width="340" height="72" rx="24"/>
+  <text class="action-text" x="420" y="738">
+    <tspan x="420">Pay monthly contribution</tspan>
+    <tspan x="420" dy="23">in person (cash)</tspan>
+  </text>
+  <path class="connector" d="M590 745 H1010"/>
+  <rect class="action" x="1010" y="709" width="340" height="72" rx="24"/>
+  <text class="action-text" x="1180" y="738">
+    <tspan x="1180">Record confirmed</tspan>
+    <tspan x="1180" dy="23">in-person cash payment</tspan>
+  </text>
+  <text class="note" x="800" y="699" text-anchor="middle">Online payments are currently paused</text>
+  <path class="connector" d="M1010 745 H760 V832 H590"/>
+  <rect class="action" x="250" y="799" width="340" height="66" rx="24"/>
+  <text class="action-text" x="420" y="839">View payment history and status</text>
+
+  <!-- Service request eligibility and review -->
+  <path class="connector" d="M420 865 V906"/>
+  <path class="decision" d="M420 906 L510 968 L420 1030 L330 968 Z"/>
+  <text class="action-text" x="420" y="958">
+    <tspan x="420">Active and</tspan>
+    <tspan x="420" dy="21">1-year period</tspan>
+    <tspan x="420" dy="21">complete?</tspan>
+  </text>
+  <text class="branch" x="535" y="956">No</text>
+  <path class="connector" d="M510 968 H650 V1083 H590"/>
+  <rect class="action" x="250" y="1050" width="340" height="66" rx="24"/>
+  <text class="action-text" x="420" y="1078">
+    <tspan x="420">Wait until eligible,</tspan>
+    <tspan x="420" dy="22">then check again</tspan>
+  </text>
+  <path class="connector" d="M250 1083 H190 V968 H330"/>
+
+  <text class="branch" x="291" y="954">Yes</text>
+  <path class="connector" d="M420 1030 V1141"/>
+  <rect class="action" x="250" y="1142" width="340" height="72" rx="24"/>
+  <text class="action-text" x="420" y="1171">
+    <tspan x="420">Submit service request</tspan>
+    <tspan x="420" dy="23">with death certificate</tspan>
+  </text>
+  <path class="connector" d="M590 1178 H1010"/>
+  <rect class="action" x="1010" y="1142" width="340" height="72" rx="24"/>
+  <text class="action-text" x="1180" y="1171">
+    <tspan x="1180">Review request and</tspan>
+    <tspan x="1180" dy="23">update its status</tspan>
+  </text>
+  <path class="connector" d="M1010 1178 H760 V1280 H590"/>
+  <rect class="action" x="250" y="1247" width="340" height="66" rx="24"/>
+  <text class="action-text" x="420" y="1287">View service request status</text>
+
+  <!-- End -->
+  <path class="connector" d="M420 1313 V1350"/>
+  <rect class="action" x="300" y="1351" width="240" height="60" rx="24"/>
+  <text class="action-text" x="420" y="1388">Log out</text>
+  <path class="connector" d="M420 1411 V1440"/>
+  <circle cx="420" cy="1455" r="15" fill="#fff" stroke="#222" stroke-width="3"/>
+  <circle cx="420" cy="1455" r="9" fill="#222"/>
+
+  <text class="note" x="800" y="1518" text-anchor="middle">Service requests are submitted as pending for admin review.</text>
+</svg>
